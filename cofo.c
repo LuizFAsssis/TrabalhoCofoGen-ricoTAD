@@ -1,5 +1,6 @@
 #ifndef _GCOFO_C
 #define _GCOFO_C
+
 #define true 1
 #define false 0
 
@@ -29,7 +30,61 @@ int gcofInsert(gCofo *g, void *item){
   return true;
 }
 void *gcofGetNext(gCofo *g){
-  if(!g || g->cur >= g->numItens - 1){return NULL;}
-  g->cur++;
-  return  g->item[g->cur];
+  if(g != NULL){
+    if(g->cur < g->numItens - 1){
+      g->cur++;
+      return  g->item[g->cur];
+    }
+  }
+  return NULL;
 }
+void *gcofGetFirst(gCofo *g){
+  if(!g = NULL){
+    if(g->numItens > 0){
+      g->cur = 0;
+      return g->item[g->cur];
+    } 
+  }
+  return NULL;
+}
+int gCofDestroy(gCofo g){
+  if(g != NULL){
+    if(g->numItens == 0){
+      free(g->item);
+      free(g);
+      return true;
+    }
+  }
+  return false;
+}
+void *gcofQuery(gCofo *g, void *key, int(*cmp)(void *, void *)){
+  if(g != NULL && key != NULL && g->numItens > 0){
+    int status;
+    for(int i = 0; i < g->numItens; i++){
+      status = cmp(key, g->item[i]);
+      if(status == true){return g->item[i];}
+    }
+  }
+  return NULL;
+}
+
+void *gcofRemove(gCofo *g, void *key, int(*cmp)(void *, void *)){
+  if(g != NULL && key != NULL && g->numItens > 0){
+    int status = false; int indice = 0;
+    void * removed;
+    for(int i = 0; i < g->numItens; i++){
+      status = cmp(key, g->item[i]);
+      if(status == true){removed = g->item[i] ;indice = i ;break;}
+    }
+    if(status == true){ 
+      for(int i = indice; i < g->numItens - 1; i++){
+        g->item[i] = g->item[i + 1];
+      }
+      g->numItens--;
+      return removed;
+    }
+  }
+  return NULL;
+}
+
+#endif
