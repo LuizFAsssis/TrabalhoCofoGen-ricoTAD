@@ -1,7 +1,6 @@
-#ifdef _GCOFO_H_
+#ifndef _GCOFO_H_
 #define _GCOFO_H_
 
-#ifdef _GCOFO_C_
 typedef struct _gcofo_ {
     int numItens;
     int maxItens;
@@ -16,18 +15,6 @@ void *gcofQuery(gCofo *c, void *key, int (*cmp)(void *, void *));
 void *gcofGetFirst(gCofo *c);
 void *gcofGetNext(gCofo *c);
 int gcofDestroy(gCofo *c);
-
-#else
-typedef struct _gcofo_ gCofo;
-
-extern gCofo *gcofCreate(int max_itens);
-extern int gcofInsert(gCofo *c, void *item);
-extern void *gcofRemove(gCofo *c, void *key, int (*cmp)(void *, void *));
-extern void *gcofQuery(gCofo *c, void *key, int (*cmp)(void *, void *));
-extern void *gcofGetFirst(gCofo *c);
-extern void *gcofGetNext(gCofo *c);
-extern int gcofDestroy(gCofo *c);
+void gcofClear(gCofo *c, void (*free_func)(void *));
 
 #endif
-
-#endif // _GCOFO_H_

@@ -1,6 +1,3 @@
-#ifndef _GCOFO_C
-#define _GCOFO_C
-
 #define true 1
 #define false 0
 
@@ -39,7 +36,7 @@ void *gcofGetNext(gCofo *g){
   return NULL;
 }
 void *gcofGetFirst(gCofo *g){
-  if(!g = NULL){
+  if(g != NULL){
     if(g->numItens > 0){
       g->cur = 0;
       return g->item[g->cur];
@@ -47,7 +44,7 @@ void *gcofGetFirst(gCofo *g){
   }
   return NULL;
 }
-int gCofDestroy(gCofo g){
+int gcofDestroy(gCofo *g){
   if(g != NULL){
     if(g->numItens == 0){
       free(g->item);
@@ -87,4 +84,14 @@ void *gcofRemove(gCofo *g, void *key, int(*cmp)(void *, void *)){
   return NULL;
 }
 
-#endif
+void gcofClear(gCofo *g, void (*free_func)(void *)){  
+  if(g != NULL){
+    if(free_func != NULL){
+      for(int i = 0; i < g->numItens; i++){
+        free_func(g->item[i]);
+      }
+    }
+    g->numItens = 0;
+    g->cur = -1;
+  }
+}
