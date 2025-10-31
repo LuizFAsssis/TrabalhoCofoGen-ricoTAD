@@ -84,7 +84,7 @@ void *gcofRemove(gCofo *g, void *key, int(*cmp)(void *, void *)){
   return NULL;
 }
 
-void gcofClear(gCofo *g, void (*free_func)(void *)){  
+void gcofClear(gCofo *g, void(*free_func)(void *)){  
   if(g != NULL){
     if(free_func != NULL){
       for(int i = 0; i < g->numItens; i++){

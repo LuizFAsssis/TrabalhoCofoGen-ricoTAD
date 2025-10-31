@@ -6,7 +6,6 @@
 #define true 1
 #define false 0
 
-
 #ifdef _WIN32
     #include <windows.h>
 #endif
@@ -25,7 +24,7 @@ void listarVeiculos(gCofo *c) {
     int contador = 1;
     
     if (v == NULL) {
-        printf(">>> Colecao vazia! <<<\n");
+        printf(">>> Concessionaria vazia! <<<\n");
     } else {
         while (v != NULL) {
             printf("%d. ", contador++);
@@ -63,7 +62,7 @@ void inserirVeiculo(gCofo *c) {
     if (gcofInsert(c, v)) {
         printf(">>> Veiculo inserido com sucesso!\n");
     } else {
-        printf("ERRO: Nao foi possivel inserir (colecao cheia?)!\n");
+        printf("ERRO: Nao foi possivel inserir!\n");
         free(v);
     }
 }
@@ -301,7 +300,6 @@ int main() {
                 
             case 0:
                 printf("\n>>> Saindo sem destruir a colecao...\n");
-                printf("AVISO: Memoria pode nao ter sido liberada!\n");
                 printf("\n************************************************\n");
                 printf("*         PROGRAMA FINALIZADO!                 *\n");
                 printf("************************************************\n\n");

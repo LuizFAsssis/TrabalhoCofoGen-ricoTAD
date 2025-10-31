@@ -1,0 +1,91 @@
+# Sistema de Concessionária
+
+> Um gerenciador de veículos feito em C usando TAD genérico
+
+## Sobre o Projeto
+
+Esse foi um trabalho da disciplina de Estrutra de Dados 1 onde eu precisei criar um sistema usando **TAD** genérico. Escolhi fazer uma concessionária porque achei que seria uma aplicação interessante e prática.
+
+O sistema permite cadastrar, buscar, remover e listar veículos através de um menu interativo no terminal.
+
+## Tecnologias
+
+- **Linguagem:** C 
+- **Compilador:** GCC (MinGW no Windows)
+- **Sistema:** Windows 11
+
+## Estrutura do Projeto
+
+```
+ cofo.c / cofo.h         # TAD coleção genérica
+ vehicle.c / vehicle.h   # Estrutura de veículos
+ main.c                  # Interface e menu
+```
+
+## Como Rodar
+
+```powershell
+# Compilar
+gcc main.c cofo.c vehicle.c -o concessionaria.exe
+
+# Executar
+.\concessionaria.exe
+```
+
+## Funcionalidades
+
+- Adicionar veículos (modelo, ano, preço)
+- Buscar por modelo, ano ou preço
+- Remover veículos
+- Listar toda a coleção
+- Esvaziar tudo de uma vez
+- Gerenciamento seguro de memória
+
+## Como Usar
+
+Rode o programa, escolha o tamanho da sua "concessionária", e use o menu:
+
+```
+1 → Adicionar carro
+2 → Remover carro  
+3 → Buscar carro
+4 → Ver todos os carros
+5 → Esvaziar tudo
+6 → Sair
+```
+
+## O que Aprendi
+
+- Gerenciamento manual de memória (malloc/free) sem causar vazamentos
+- Ponteiros de função para comparação genérica
+- Implementação correta de TAD genérico
+- Diferenças entre `scanf` e `fgets` e seus problemas de buffer
+
+## Observações
+
+- O programa usa UTF-8 para mostrar as bordas do menu
+- Se os caracteres aparecerem bugados, é problema de encoding do terminal
+
+## Detalhes Técnicos
+
+**Estrutura do Veículo:**
+- `char modelo[30]` - Nome/modelo
+- `int ano` - Ano de fabricação  
+- `float preco` - Preço em R$
+
+**TAD Genérico:**
+Usa `void*` para ser totalmente genérico - pode guardar qualquer tipo de dado, não só veículos.
+
+## Requisitos do Trabalho
+
+- [x] TAD com coleção genérica
+- [x] Estrutura com char, int e float
+- [x] Operações de inserir, remover, consultar
+- [x] Consulta por todos os campos
+- [x] Listagem completa
+- [x] Esvaziar e destruir
+- [x] Sem printf/scanf no arquivo do TAD
+
+---
+
+**Projeto de Estrutura de Dados I - 2025**
